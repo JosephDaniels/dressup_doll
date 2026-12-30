@@ -19,7 +19,8 @@ Controls are listed on screen.
 | `game/debug.py` | Test keys and overlay |
 | `game/config.py` | Sizes, positions, colours |
 | `assets/` | Art and item files |
-| `tools/make_placeholders.py` | Redraws the placeholder art |
+| `art/` | Source mannequin picture and its cut-out mask |
+| `tools/make_mannequin.py` | Builds the body and clothing images from `art/` |
 
 ## Adding your own clothing
 1. Make a **500x720 transparent PNG**. Draw the garment over
@@ -42,7 +43,12 @@ Layers, inner to outer: underwear, base, mid, outer, accessory.
 Slot names are in `model/body.py`. Optional `draw_order` sorts items that share
 a layer (higher is on top). "left" means the left side of the screen.
 
-## Using your own body
+## The mannequin
+`python tools/make_mannequin.py` rebuilds `body.png`, `body.json` and the
+clothing images (needs `pip install opencv-python-headless numpy`). It
+**overwrites** those files, so give your own clothing new file names.
+
+## Using a different body
 Replace `assets/body/body.png`, then edit the hit areas in `body.json`
 (`[x, y, width, height]`). F1 shows them. If the size changes, all clothing
 images need to match it.

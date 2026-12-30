@@ -1,6 +1,7 @@
 """Debug tools: keys that change a garment's state, and an on-screen overlay."""
 
 import logging
+import textwrap
 
 import pygame
 
@@ -67,4 +68,5 @@ def draw_overlay(surface, font, view, outfit, mouse, hovered, fps):
                 c.wearable),
             "covers: " + ", ".join(c.is_worn_on_your),
         ]
-    draw_lines(surface, font, [l[:88] for l in lines], 10, 640 - 18 * len(lines))
+    wrapped = [part for line in lines for part in textwrap.wrap(line, 56)]
+    draw_lines(surface, font, wrapped, 420, 720 - 19 * len(wrapped))
