@@ -1,104 +1,14 @@
-### This module is designed to keep track of individual pieces of clothing!
-### Hard hats required!! It's a joke get it because this module is under construction
+"""A single piece of clothing."""
 
-import json
+import logging
 
-BODY_PARTS = [
-    # head
-    "top_of_head", "face", "ears", "neck",
-    # upper body
-    "torso", "belly", "back",
-    "left_shoulder", "right_shoulder",
-    "right_arm", "right_forearm", "right_wrist", "right_hand",
-    "left_arm", "left_forearm", "left_wrist", "left_hand",
-    # lower body
-    "hips", "groin",
-    "right_thigh", "right_knee", "right_leg", "right_ankle", "right_foot",
-    "left_thigh", "left_knee", "left_leg", "left_ankle", "left_foot",
-]
+from .body import LAYERS, SLOT_ALIASES, expand_slots
+from .pockets import Pocket
+from .records import (DAMAGE_KINDS, DEFAULT_STAIN_COLOUR, STAIN_COLOURS,
+                      STAIN_WORDS, Damage, Smell, Stain, severity_word)
 
-LAYERS = ["underwear", "base", "mid", "outer", "accessory"]
+log = logging.getLogger(__name__)
 
-DAMAGE_KINDS = {"rip", "hole", "tear", "burn"}
-
-SLOT_ALIASES = {
-    "arms":      ["left_arm", "right_arm",
-                  "left_forearm", "right_forearm"],
-    "legs":      ["left_leg", "right_leg",
-                  "left_thigh", "right_thigh",
-                  "left_ankle", "right_ankle",
-                  "left_knee", "right_knee"],
-    "hands":     ["left_hand", "right_hand"],
-    "feet":      ["left_foot", "right_foot"],
-    "wrists":    ["left_wrist", "right_wrist"],
-    "shoulders": ["left_shoulder", "right_shoulder"],
-    # new:
-    "upper_body": ["torso", "belly", "back",
-                   "left_shoulder", "right_shoulder"],
-    "lower_body": ["hips", "groin",
-                   "left_thigh", "right_thigh",
-                   "left_knee", "right_knee"],
-    "head":      ["top_of_head", "face", "ears"],
-}
-
-STAIN_WORDS = [
-    (0,   "clean of"),
-    (10,  "a little"),
-    (30,  "noticeably"),
-    (60,  "heavily"),
-    (85,  "soaked in"),
-    (100, "completely covered in"),
-]
-
-SMELL_WORDS = [
-    (0,   "no"),
-    (10,  "faint"),
-    (30,  "noticeable"),
-    (60,  "strong"),
-    (85,  "overwhelming"),
-    (100, "unbearable"),
-]
-
-SIZE_WORDS = [
-    (0,   "tiny"),
-    (10,  "small"),
-    (30,  "medium"),
-    (60,  "large"),
-    (85,  "huge"),
-    (100, "gaping"),
-]
-
-STAIN_COLOURS = {
-    "blood": "dark red",
-    "dirt":  "brown",
-    "slime": "green",
-    "mud":   "brown",
-    "oil":   "black",
-    "sweat": "yellowish",
-}
-DEFAULT_STAIN_COLOUR = "stained"
-
-
-def _word(table, value):
-    for threshold, word in reversed(table):
-        if value >= threshold:
-            return word
-    return table[0][1]
-
-
-def _expand_slots(slots):
-    expanded = []
-    for slot in slots:
-        if slot in SLOT_ALIASES:
-            expanded.extend(SLOT_ALIASES[slot])
-        elif slot in BODY_PARTS:
-            expanded.append(slot)
-        else:
-            raise ValueError("unknown body part %r" % slot)
-    return expanded
-
-
-# ---- wear modes ----
 
 class WearMode(object):
     def __init__(self, name, slots):
@@ -116,169 +26,12 @@ class WearMode(object):
         return "WearMode(%r, %r)" % (self.name, self.slots)
 
 
-# ---- damage records ----
-
-class Damage(object):
-    def __init__(self, kind="rip", location="", size=10):
-        self.kind = kind
-        self.location = location
-        self.size = max(0, min(100, size))
-
-    def describe(self):
-        size_word = _word(SIZE_WORDS, self.size)
-        where = " at %s" % self.location if self.location else ""
-        return "%s%s (%s)" % (self.kind, where, size_word)
-
-    def to_dict(self):
-        return {"kind": self.kind, "location": self.location,
-                "size": self.size}
-
-    @classmethod
-    def from_dict(cls, data):
-        return cls(data["kind"], data.get("location", ""),
-                   data.get("size", 10))
-
-    def __repr__(self):
-        return "Damage(%r, %r, %d)" % (self.kind, self.location, self.size)
-
-
-# ---- stain records ----
-
-class Stain(object):
-    def __init__(self, kind="dirt", location="", source="", severity=50):
-        self.kind = kind
-        self.location = location
-        self.source = source
-        self.severity = max(0, min(100, severity))
-
-    def describe(self):
-        word = _word(STAIN_WORDS, self.severity)
-        where = " on %s" % self.location if self.location else ""
-        if self.source:
-            return "%s %s%s (from %s)" % (word, self.kind, where, self.source)
-        return "%s %s%s" % (word, self.kind, where)
-
-    def to_dict(self):
-        return {"kind": self.kind, "location": self.location,
-                "source": self.source, "severity": self.severity}
-
-    @classmethod
-    def from_dict(cls, data):
-        return cls(data["kind"], data.get("location", ""),
-                   data.get("source", ""), data.get("severity", 50))
-
-    def __repr__(self):
-        return "Stain(%r, %r, %r, %d)" % (
-            self.kind, self.location, self.source, self.severity)
-
-
-# ---- smell records ----
-
-class Smell(object):
-    def __init__(self, kind="body_odor", source="", severity=50):
-        self.kind = kind
-        self.source = source
-        self.severity = max(0, min(100, severity))
-
-    def describe(self):
-        word = _word(SMELL_WORDS, self.severity)
-        if self.source:
-            return "smells %s of %s's %s" % (word, self.source, self.kind)
-        return "smells %s of %s" % (word, self.kind)
-
-    def to_dict(self):
-        return {"kind": self.kind, "source": self.source,
-                "severity": self.severity}
-
-    @classmethod
-    def from_dict(cls, data):
-        return cls(data["kind"], data.get("source", ""),
-                   data.get("severity", 50))
-
-    def __repr__(self):
-        return "Smell(%r, %r, %d)" % (self.kind, self.source, self.severity)
-
-
-# ---- pockets ----
-
-class Pocket(object):
-    def __init__(self, name="", capacity=1):
-        self.name = name
-        self.capacity = capacity
-        self.items = []
-
-    @property
-    def is_full(self):
-        return len(self.items) >= self.capacity
-
-    @property
-    def free_space(self):
-        return max(0, self.capacity - len(self.items))
-
-    def add(self, item):
-        if self.is_full:
-            return False
-        self.items.append(item)
-        return True
-
-    def remove(self, item):
-        if item in self.items:
-            self.items.remove(item)
-            return True
-        return False
-
-    def contains(self, item):
-        return item in self.items
-
-    def describe(self):
-        if not self.items:
-            return "empty"
-        return ", ".join(getattr(i, "name", str(i)) or "item"
-                         for i in self.items)
-
-    def to_dict(self):
-        return {
-            "name": self.name,
-            "capacity": self.capacity,
-            "items": [_item_to_dict(i) for i in self.items],
-        }
-
-    @classmethod
-    def from_dict(cls, data):
-        p = cls(data.get("name", ""), data.get("capacity", 1))
-        p.items = [x for x in
-                   (_item_from_dict(i) for i in data.get("items", []))
-                   if x is not None]
-        return p
-
-    def __repr__(self):
-        return "Pocket(%r, capacity=%d, items=%d)" % (
-            self.name, self.capacity, len(self.items))
-
-
-def _item_to_dict(item):
-    if isinstance(item, Clothing):
-        return {"_type": "Clothing", "data": item.to_dict()}
-    if isinstance(item, Pocket):
-        return {"_type": "Pocket", "data": item.to_dict()}
-    return {"_type": "Unknown", "name": getattr(item, "name", str(item))}
-
-
-def _item_from_dict(data):
-    kind = data.get("_type")
-    if kind == "Clothing":
-        return Clothing.from_dict(data["data"])
-    if kind == "Pocket":
-        return Pocket.from_dict(data["data"])
-    print("warning: dropping unsaved item %r" % data.get("name"))
-    return None
-
-
 # ---- clothing ----
 
 class Clothing(object):
     def __init__(self):
         # Identification
+        self.item_id = ""
         self.name = ""
         self.description = ""
         self.material = ""
@@ -331,7 +84,7 @@ class Clothing(object):
         if not base:
             return ", ".join(stains)
         worst = max(self.stains, key=lambda s: s.severity)
-        word = _word(STAIN_WORDS, worst.severity)
+        word = severity_word(STAIN_WORDS, worst.severity)
         stain_colour = STAIN_COLOURS.get(worst.kind, DEFAULT_STAIN_COLOUR)
         return "%s (%s %s-stained)" % (base, word, stain_colour)
 
@@ -345,7 +98,7 @@ class Clothing(object):
     # ----- wear modes -----
 
     def add_wear_mode(self, name, slots):
-        expanded = _expand_slots(slots)
+        expanded = expand_slots(slots)
         mode = WearMode(name, expanded)
         self.wear_modes.append(mode)
         if self.current_mode is None:
@@ -423,7 +176,7 @@ class Clothing(object):
         if damage in self.damages:
             self.damages.remove(damage)
         else:
-            print("could not find damage %r" % damage)
+            log.warning("could not find damage %r", damage)
 
     def damages_at(self, location):
         return [d for d in self.damages if d.location == location]
@@ -452,8 +205,8 @@ class Clothing(object):
                     and (source is None or s.source == source))
         ]
         if len(self.stains) == before:
-            print("could not find stain %s (location=%r, source=%r)"
-                  % (kind, location, source))
+            log.warning("could not find stain %s (location=%r, source=%r)",
+                        kind, location, source)
 
     def stains_of(self, kind):
         return [s for s in self.stains if s.kind == kind]
@@ -504,7 +257,7 @@ class Clothing(object):
                     and (source is None or s.source == source))
         ]
         if len(self.smells) == before:
-            print("could not find smell %s (source=%r)" % (kind, source))
+            log.warning("could not find smell %s (source=%r)", kind, source)
 
     def set_smelly(self, kind="body_odor", source="", severity=100):
         return self.add_smell(kind, source, severity)
@@ -559,6 +312,8 @@ class Clothing(object):
         self.is_sweaty = False
 
     def damage(self, amount):
+        if amount < 0:
+            raise ValueError("damage amount must not be negative")
         self.current_durability = max(0, self.current_durability - amount)
         if self.current_durability == 0 and not self.is_ripped:
             self.rip(location="", size=60)
@@ -571,7 +326,7 @@ class Clothing(object):
                     self.max_durability,
                     self.current_durability + damage.size)
             else:
-                print("could not find damage %r" % damage)
+                log.warning("could not find damage %r", damage)
             return
 
         if amount is None:
@@ -591,6 +346,7 @@ class Clothing(object):
 
     def to_dict(self):
         return {
+            "item_id": self.item_id,
             "name": self.name,
             "description": self.description,
             "material": self.material,
@@ -613,6 +369,7 @@ class Clothing(object):
     @classmethod
     def from_dict(cls, data):
         c = cls()
+        c.item_id = data.get("item_id", "")
         c.name = data.get("name", "")
         c.description = data.get("description", "")
         c.material = data.get("material", "")
@@ -668,91 +425,3 @@ class Clothing(object):
 
     def __repr__(self):
         return "Clothing(name=%r, layer=%r)" % (self.name, self.layer)
-
-
-# ---- wardrobe ----
-
-class Wardrobe(object):
-    def __init__(self):
-        self.worn = []
-
-    def garments_at(self, slot, layer=None):
-        result = []
-        for g in self.worn:
-            if slot not in g.is_worn_on_your:
-                continue
-            if layer is not None and g.layer != layer:
-                continue
-            result.append(g)
-        return result
-
-    def covering(self, slot):
-        layer_order = {name: i for i, name in enumerate(LAYERS)}
-        return sorted(self.garments_at(slot),
-                      key=lambda g: layer_order.get(g.layer, 99))
-
-    def conflicts_for(self, garment, mode=None):
-        if mode is None:
-            mode = garment.current_mode
-        if mode is None:
-            return []
-        conflicts = []
-        for slot in mode.slots:
-            for existing in self.garments_at(slot, layer=garment.layer):
-                if existing is garment:
-                    continue
-                conflicts.append((slot, garment.layer, existing))
-        return conflicts
-
-    def can_wear(self, garment, mode=None):
-        return not self.conflicts_for(garment, mode)
-
-    def wear(self, garment, mode=None):
-        if mode is not None:
-            if not any(m.name == mode for m in garment.wear_modes):
-                raise ValueError("no wear mode named %r" % mode)
-        if self.conflicts_for(garment, mode):
-            return False
-        if mode is not None:
-            garment.set_wear_mode(mode)
-        if garment not in self.worn:
-            self.worn.append(garment)
-        return True
-
-    def take_off(self, garment):
-        if garment in self.worn:
-            self.worn.remove(garment)
-            return True
-        return False
-
-    def change_mode(self, garment, mode):
-        if garment not in self.worn:
-            return False
-        return self.wear(garment, mode=mode)
-
-    def describe(self):
-        layer_order = {name: i for i, name in enumerate(LAYERS)}
-        ordered = sorted(self.worn,
-                         key=lambda g: layer_order.get(g.layer, 99))
-        if not ordered:
-            return "wearing nothing"
-        return "wearing: " + "; ".join(
-            "%s (%s)" % (g.name or "garment", g.layer) for g in ordered)
-
-    def to_dict(self):
-        return {"worn": [g.to_dict() for g in self.worn]}
-
-    @classmethod
-    def from_dict(cls, data):
-        w = cls()
-        w.worn = [Clothing.from_dict(g) for g in data.get("worn", [])]
-        return w
-
-    def save(self, path):
-        with open(path, "w") as f:
-            json.dump(self.to_dict(), f, indent=2)
-
-    @classmethod
-    def load(cls, path):
-        with open(path) as f:
-            return cls.from_dict(json.load(f))

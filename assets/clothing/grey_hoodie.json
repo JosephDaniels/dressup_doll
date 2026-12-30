@@ -1,0 +1,28 @@
+{
+  "name": "grey hoodie",
+  "layer": "outer",
+  "colour": "grey",
+  "durability": 100,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "hood_down",
+      "slots": [
+        "torso",
+        "shoulders",
+        "arms"
+      ],
+      "image": "grey_hoodie_hood_down.png"
+    },
+    {
+      "name": "hood_up",
+      "slots": [
+        "torso",
+        "shoulders",
+        "arms",
+        "top_of_head"
+      ],
+      "image": "grey_hoodie_hood_up.png"
+    }
+  ]
+}

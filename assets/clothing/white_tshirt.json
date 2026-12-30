@@ -1,0 +1,19 @@
+{
+  "name": "white t-shirt",
+  "layer": "base",
+  "colour": "white",
+  "durability": 80,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "torso",
+        "shoulders",
+        "left_arm",
+        "right_arm"
+      ],
+      "image": "white_tshirt.png"
+    }
+  ]
+}

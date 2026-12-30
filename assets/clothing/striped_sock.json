@@ -1,0 +1,25 @@
+{
+  "name": "yellow sock",
+  "layer": "underwear",
+  "colour": "yellow",
+  "durability": 40,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "left",
+      "slots": [
+        "left_foot",
+        "left_ankle"
+      ],
+      "image": "striped_sock_left.png"
+    },
+    {
+      "name": "right",
+      "slots": [
+        "right_foot",
+        "right_ankle"
+      ],
+      "image": "striped_sock_right.png"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "green dress",
+  "layer": "base",
+  "colour": "green",
+  "durability": 70,
+  "draw_order": 2,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "torso",
+        "shoulders",
+        "hips",
+        "left_thigh",
+        "right_thigh"
+      ],
+      "image": "dress.png"
+    }
+  ]
+}

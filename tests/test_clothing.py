@@ -1,8 +1,9 @@
 import json
 import os
+import unittest
 import tempfile
 
-from clothing import Clothing, Wardrobe, Damage
+from model import Clothing, Wardrobe, Damage
 
 
 class TestRepair(unittest.TestCase):
@@ -175,3 +176,17 @@ class TestSerialization(unittest.TestCase):
         data = {"name": "shirt", "layer": "nonexistent"}
         with self.assertRaises(ValueError):
             Clothing.from_dict(data)
+
+class TestWearModes(unittest.TestCase):
+
+    def test_wear_and_change_by_mode_name(self):
+        hoodie = Clothing()
+        hoodie.max_durability = hoodie.current_durability = 10
+        hoodie.add_wear_mode("down", ["torso"])
+        hoodie.add_wear_mode("up", ["torso", "top_of_head"])
+        w = Wardrobe()
+        self.assertTrue(w.wear(hoodie, mode="down"))
+        self.assertTrue(w.change_mode(hoodie, "up"))
+        self.assertIn("top_of_head", hoodie.is_worn_on_your)
+        with self.assertRaises(ValueError):
+            w.change_mode(hoodie, "sideways")

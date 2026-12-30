@@ -1,0 +1,17 @@
+{
+  "name": "pink briefs",
+  "layer": "underwear",
+  "colour": "pink",
+  "durability": 50,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "hips",
+        "groin"
+      ],
+      "image": "briefs.png"
+    }
+  ]
+}

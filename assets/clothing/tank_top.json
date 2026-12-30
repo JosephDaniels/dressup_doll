@@ -1,0 +1,16 @@
+{
+  "name": "white tank top",
+  "layer": "underwear",
+  "colour": "white",
+  "durability": 40,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "torso"
+      ],
+      "image": "tank_top.png"
+    }
+  ]
+}

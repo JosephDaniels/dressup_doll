@@ -1,0 +1,25 @@
+{
+  "name": "white sock",
+  "layer": "underwear",
+  "colour": "white",
+  "durability": 40,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "left",
+      "slots": [
+        "left_foot",
+        "left_ankle"
+      ],
+      "image": "white_sock_left.png"
+    },
+    {
+      "name": "right",
+      "slots": [
+        "right_foot",
+        "right_ankle"
+      ],
+      "image": "white_sock_right.png"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "red t-shirt",
+  "layer": "base",
+  "colour": "red",
+  "durability": 80,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "torso",
+        "shoulders",
+        "left_arm",
+        "right_arm"
+      ],
+      "image": "red_tshirt.png"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "blue jeans",
+  "layer": "base",
+  "colour": "blue",
+  "durability": 90,
+  "draw_order": 1,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "hips",
+        "left_thigh",
+        "right_thigh",
+        "left_knee",
+        "right_knee",
+        "left_leg",
+        "right_leg",
+        "left_ankle",
+        "right_ankle"
+      ],
+      "image": "blue_jeans.png"
+    }
+  ]
+}

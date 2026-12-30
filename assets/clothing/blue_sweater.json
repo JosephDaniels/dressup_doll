@@ -1,0 +1,18 @@
+{
+  "name": "blue sweater",
+  "layer": "mid",
+  "colour": "blue",
+  "durability": 90,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "torso",
+        "shoulders",
+        "arms"
+      ],
+      "image": "blue_sweater.png"
+    }
+  ]
+}

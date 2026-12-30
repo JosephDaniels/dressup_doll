@@ -1,0 +1,16 @@
+{
+  "name": "sneakers",
+  "layer": "outer",
+  "colour": "black",
+  "durability": 120,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "feet"
+      ],
+      "image": "sneakers.png"
+    }
+  ]
+}
