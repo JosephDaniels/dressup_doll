@@ -1,6 +1,7 @@
 {
   "name": "sneakers",
   "layer": "outer",
+  "category": "shoes",
   "colour": "black",
   "durability": 120,
   "draw_order": 0,

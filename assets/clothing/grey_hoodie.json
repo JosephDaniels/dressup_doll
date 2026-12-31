@@ -1,6 +1,7 @@
 {
   "name": "grey hoodie",
   "layer": "outer",
+  "category": "tops",
   "colour": "grey",
   "durability": 100,
   "draw_order": 0,

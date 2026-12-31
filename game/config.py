@@ -10,6 +10,8 @@ SCREEN_W, SCREEN_H = 1100, 760
 DOLL_POS = (60, 20)                     # top-left of the body image
 CLOSET_RECT = (790, 20, 290, 720)       # x, y, width, height
 ITEM_H = 44
+CATEGORY_ORDER = ["under", "tops", "bottoms", "legs", "arms", "shoes",
+                  "hair", "hats"]
 
 BG = (247, 242, 233)
 PANEL_BG = (233, 227, 216)

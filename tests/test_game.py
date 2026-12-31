@@ -64,6 +64,27 @@ class GameTest(unittest.TestCase):
         self.assertEqual([i.clothing.item_id for i in self.outfit.worn_items()],
                          ["tank_top", "white_tshirt", "grey_hoodie"])
 
+    def test_legs_and_arms_can_be_worn_one_side_or_both(self):
+        for kind in ("stocking", "sleeve"):
+            left, right = self.by_id[kind + "_left"], self.by_id[kind + "_right"]
+            self.assertTrue(self.outfit.put_on(left)[0])
+            self.assertTrue(self.outfit.put_on(right)[0])
+            self.outfit.take_off(left)
+            self.assertTrue(self.outfit.is_worn(right))
+
+    def test_stockings_go_under_jeans_and_replace_fishnets(self):
+        self.assertTrue(self.outfit.put_on(self.by_id["stocking_left"])[0])
+        self.assertFalse(self.outfit.put_on(self.by_id["fishnet_left"])[0])
+        self.assertTrue(self.outfit.put_on(self.by_id["blue_jeans"])[0])
+
+    def test_one_hairstyle_at_a_time(self):
+        self.assertTrue(self.outfit.put_on(self.by_id["hair_bob"])[0])
+        self.assertFalse(self.outfit.put_on(self.by_id["hair_bun"])[0])
+
+    def test_backgrounds_load(self):
+        scenes = assets.load_backgrounds(config.ASSET_DIR, (1100, 760))
+        self.assertGreaterEqual(len(scenes), 5)
+
     def test_sock_goes_on_the_foot_it_is_dropped_on(self):
         sock = self.by_id["white_sock"]
         for side in ("left", "right"):

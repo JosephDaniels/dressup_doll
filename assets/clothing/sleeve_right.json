@@ -1,0 +1,19 @@
+{
+  "name": "right arm sleeve",
+  "layer": "underwear",
+  "category": "arms",
+  "colour": "purple",
+  "durability": 40,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "right_arm",
+        "right_forearm",
+        "right_wrist"
+      ],
+      "image": "sleeve_right.png"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "name": "purple skirt",
   "layer": "base",
+  "category": "bottoms",
   "colour": "purple",
   "durability": 60,
   "draw_order": 2,

@@ -2,7 +2,7 @@
 
 BODY_PARTS = [
     # head
-    "top_of_head", "face", "ears", "neck",
+    "hair", "top_of_head", "face", "ears", "neck",
     # upper body
     "torso", "belly", "back",
     "left_shoulder", "right_shoulder",
@@ -14,7 +14,7 @@ BODY_PARTS = [
     "left_thigh", "left_knee", "left_leg", "left_ankle", "left_foot",
 ]
 
-LAYERS = ["underwear", "base", "mid", "outer", "accessory"]
+LAYERS = ["underwear", "base", "mid", "hair", "outer", "accessory"]
 
 
 SLOT_ALIASES = {

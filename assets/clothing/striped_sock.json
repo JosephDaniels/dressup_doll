@@ -1,6 +1,7 @@
 {
   "name": "yellow sock",
   "layer": "underwear",
+  "category": "legs",
   "colour": "yellow",
   "durability": 40,
   "draw_order": 0,

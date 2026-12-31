@@ -1,6 +1,7 @@
 {
   "name": "red cap",
   "layer": "accessory",
+  "category": "hats",
   "colour": "red",
   "durability": 40,
   "draw_order": 0,

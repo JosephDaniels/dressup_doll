@@ -1,6 +1,7 @@
 {
   "name": "green dress",
   "layer": "base",
+  "category": "bottoms",
   "colour": "green",
   "durability": 70,
   "draw_order": 2,

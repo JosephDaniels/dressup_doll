@@ -13,7 +13,7 @@ HELP = [
     "F1 overlay   F5 reload art   M / right-click change mode",
     "Over a garment: B blood  D dirt  W sweat  R rip",
     "                X wear out  C clean  F repair",
-    "S save   L load   U undress   Esc quit",
+    "S save   L load   U undress   G background   Esc quit",
 ]
 
 

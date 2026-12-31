@@ -1,6 +1,7 @@
 {
   "name": "blue sweater",
   "layer": "mid",
+  "category": "tops",
   "colour": "blue",
   "durability": 90,
   "draw_order": 0,

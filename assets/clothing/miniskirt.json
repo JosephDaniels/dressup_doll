@@ -1,0 +1,17 @@
+{
+  "name": "black miniskirt",
+  "layer": "base",
+  "category": "bottoms",
+  "colour": "black",
+  "durability": 50,
+  "draw_order": 2,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "hips"
+      ],
+      "image": "miniskirt.png"
+    }
+  ]
+}

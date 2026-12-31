@@ -26,6 +26,7 @@ class DollApp:
         self.from_doll = False
         self.message, self.message_until = "", 0
         self.outfit = None
+        self.backgrounds, self.scene = [], 0
         self.reload()
 
     def say(self, text, seconds=3):
@@ -45,6 +46,9 @@ class DollApp:
         items, errors = assets.load_closet(config.ASSET_DIR,
                                            body.image.get_size())
         worn = [g.item_id for g in self.outfit.wardrobe.worn] if self.outfit else []
+        self.backgrounds = assets.load_backgrounds(
+            config.ASSET_DIR, (config.SCREEN_W, config.SCREEN_H))
+        self.closet.set_items(items)
         self.view = DollView(body)
         self.outfit = Outfit(items, body.slots)
         self.dragging = None
@@ -62,6 +66,8 @@ class DollApp:
                 or self.closet.item_at(self.outfit.items, pos))
 
     def start_drag(self, pos):
+        if self.closet.click_tab(pos):
+            return
         worn = self.view.item_at(self.outfit, pos)
         self.dragging = worn or self.closet.item_at(self.outfit.items, pos)
         self.from_doll = worn is not None
@@ -80,6 +86,8 @@ class DollApp:
         item = self.hovered(pos)
         if key == pygame.K_F1:
             self.overlay = not self.overlay
+        elif key == pygame.K_g:
+            self.next_background()
         elif key == pygame.K_F5:
             self.reload()
         elif key == pygame.K_u:
@@ -98,6 +106,16 @@ class DollApp:
                                       under[0] if under else "")
             if message:
                 self.say(message)
+
+    def next_background(self):
+        if not self.backgrounds:
+            self.say("No pictures in assets/backgrounds.")
+            return
+        self.scene = (self.scene + 1) % len(self.backgrounds)
+        self.say("Background: %s" % self.backgrounds[self.scene][0])
+
+    def scene_button(self):
+        return pygame.Rect(420, 112, 210, 26)
 
     def save(self):
         try:
@@ -123,7 +141,9 @@ class DollApp:
                 return False
             self.key_down(event.key, pygame.mouse.get_pos())
         elif event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == 1:
+            if event.button == 1 and self.scene_button().collidepoint(event.pos):
+                self.next_background()
+            elif event.button == 1:
                 self.start_drag(event.pos)
             elif event.button == 3:
                 item = self.hovered(event.pos)
@@ -133,15 +153,25 @@ class DollApp:
             if event.button == 1 and self.dragging:
                 self.finish_drag(event.pos)
         elif event.type == pygame.MOUSEWHEEL:
-            self.closet.scroll(event.y, len(self.outfit.items))
+            self.closet.scroll(event.y, self.outfit.items)
         return True
 
     def draw(self, mouse):
         self.screen.fill(config.BG)
+        if self.backgrounds:
+            name, image = self.backgrounds[self.scene % len(self.backgrounds)]
+            self.screen.blit(image, (0, 0))
         lifted = self.dragging if self.from_doll else None
         self.view.draw(self.screen, self.outfit, skip=lifted)
         self.closet.draw(self.screen, self.outfit, mouse)
         debug.draw_lines(self.screen, self.font, debug.HELP, 420, 20)
+        if self.backgrounds:
+            button = self.scene_button()
+            pygame.draw.rect(self.screen, config.HIGHLIGHT, button,
+                             border_radius=6)
+            label = self.font.render("Background: %s  >" % name, True,
+                                     config.TEXT)
+            self.screen.blit(label, label.get_rect(center=button.center))
         hovered = None if self.dragging else self.hovered(mouse)
         if self.overlay:
             debug.draw_overlay(self.screen, self.font, self.view, self.outfit,
@@ -149,7 +179,7 @@ class DollApp:
         if hovered:
             text = hovered.clothing.describe()
             lines = [text[n:n + 48] for n in range(0, len(text), 48)]
-            debug.draw_lines(self.screen, self.font, lines, 420, 120)
+            debug.draw_lines(self.screen, self.font, lines, 420, 150)
         if self.dragging:
             image = self.view.dressed_image(self.dragging)
             area = image.get_bounding_rect()

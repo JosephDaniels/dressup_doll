@@ -1,6 +1,7 @@
 {
   "name": "pink briefs",
   "layer": "underwear",
+  "category": "under",
   "colour": "pink",
   "durability": 50,
   "draw_order": 0,

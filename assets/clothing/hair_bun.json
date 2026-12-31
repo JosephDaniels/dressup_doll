@@ -1,0 +1,17 @@
+{
+  "name": "auburn bun",
+  "layer": "hair",
+  "category": "hair",
+  "colour": "red",
+  "durability": 100,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "hair"
+      ],
+      "image": "hair_bun.png"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ Controls are listed on screen.
 | `game/config.py` | Sizes, positions, colours |
 | `assets/` | Art and item files |
 | `art/` | Source mannequin picture and its cut-out mask |
-| `tools/make_mannequin.py` | Builds the body and clothing images from `art/` |
+| `tools/build_art.py`, `tools/art/` | Draws the art, one file per kind of item |
 
 ## Adding your own clothing
 1. Make a **500x720 transparent PNG**. Draw the garment over
@@ -39,13 +39,20 @@ Controls are listed on screen.
 ```
 3. Press F5 in the game.
 
-Layers, inner to outer: underwear, base, mid, outer, accessory.
+Optional keys: `"category"` picks the closet tab, and a mode can have a
+`"back_image"` drawn behind the body (used for long hair).
+
+## Backgrounds
+Drop a picture into `assets/backgrounds/`. Press G or click the button to
+switch.
+
+Layers, inner to outer: underwear, base, mid, hair, outer, accessory.
 Slot names are in `model/body.py`. Optional `draw_order` sorts items that share
 a layer (higher is on top). "left" means the left side of the screen.
 
 ## The mannequin
-`python tools/make_mannequin.py` rebuilds `body.png`, `body.json` and the
-clothing images (needs `pip install opencv-python-headless numpy`). It
+`python tools/build_art.py` rebuilds `body.png`, `body.json`, clothing, hair
+and backgrounds (needs `pip install opencv-python-headless numpy`). It
 **overwrites** those files, so give your own clothing new file names.
 
 ## Using a different body

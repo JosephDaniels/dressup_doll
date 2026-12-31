@@ -20,7 +20,10 @@ class Body:
 class Item:
     """A Clothing object plus the pictures used to draw it."""
 
-    def __init__(self, clothing, images, draw_order):
+    def __init__(self, clothing, images, draw_order, back_images=None,
+                 category="other"):
+        self.back_images = back_images or {}  # drawn behind the body
+        self.category = category              # closet tab
         self.clothing = clothing
         self.images = images        # {wear mode name: Surface}
         self.draw_order = draw_order
@@ -28,6 +31,10 @@ class Item:
     @property
     def image(self):
         return self.images[self.clothing.current_mode.name]
+
+    @property
+    def back_image(self):
+        return self.back_images.get(self.clothing.current_mode.name)
 
 
 def _read_json(path):
@@ -65,12 +72,36 @@ def load_item(path, item_id, size):
     c.max_durability = c.current_durability = data.get("durability", 100)
     if not data.get("modes"):
         raise ValueError("needs at least one entry in 'modes'")
-    images = {}
+    images, backs = {}, {}
     for mode in data["modes"]:
         c.add_wear_mode(mode["name"], mode["slots"])
         images[mode["name"]] = _read_image(
             os.path.join(os.path.dirname(path), mode["image"]), size)
-    return Item(c, images, data.get("draw_order", 0))
+        if mode.get("back_image"):
+            backs[mode["name"]] = _read_image(
+                os.path.join(os.path.dirname(path), mode["back_image"]), size)
+    return Item(c, images, data.get("draw_order", 0), backs,
+                data.get("category", "other"))
+
+
+def load_backgrounds(asset_dir, size):
+    """[(name, surface)] for every picture in assets/backgrounds."""
+    folder = os.path.join(asset_dir, "backgrounds")
+    found = []
+    if not os.path.isdir(folder):
+        return found
+    for filename in sorted(os.listdir(folder)):
+        if not filename.lower().endswith((".png", ".jpg", ".jpeg")):
+            continue
+        try:
+            image = pygame.image.load(os.path.join(folder, filename)).convert()
+        except (OSError, pygame.error) as e:
+            log.error("skipped background %s: %s", filename, e)
+            continue
+        name = os.path.splitext(filename)[0].lstrip("0123456789_ ")
+        found.append((name.replace("_", " "),
+                      pygame.transform.smoothscale(image, size)))
+    return found
 
 
 def load_closet(asset_dir, size):

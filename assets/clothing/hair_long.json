@@ -1,0 +1,18 @@
+{
+  "name": "long brown hair",
+  "layer": "hair",
+  "category": "hair",
+  "colour": "brown",
+  "durability": 100,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "hair"
+      ],
+      "image": "hair_long.png",
+      "back_image": "hair_long_back.png"
+    }
+  ]
+}

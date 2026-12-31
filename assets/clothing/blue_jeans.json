@@ -1,6 +1,7 @@
 {
   "name": "blue jeans",
   "layer": "base",
+  "category": "bottoms",
   "colour": "blue",
   "durability": 90,
   "draw_order": 1,

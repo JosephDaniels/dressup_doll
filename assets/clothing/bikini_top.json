@@ -1,0 +1,17 @@
+{
+  "name": "teal bikini top",
+  "layer": "underwear",
+  "category": "under",
+  "colour": "blue",
+  "durability": 40,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "torso"
+      ],
+      "image": "bikini_top.png"
+    }
+  ]
+}

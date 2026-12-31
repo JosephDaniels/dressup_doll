@@ -1,0 +1,21 @@
+{
+  "name": "right stocking",
+  "layer": "underwear",
+  "category": "legs",
+  "colour": "black",
+  "durability": 30,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "right_thigh",
+        "right_knee",
+        "right_leg",
+        "right_ankle",
+        "right_foot"
+      ],
+      "image": "stocking_right.png"
+    }
+  ]
+}

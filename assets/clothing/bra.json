@@ -1,0 +1,17 @@
+{
+  "name": "black bra",
+  "layer": "underwear",
+  "category": "under",
+  "colour": "black",
+  "durability": 50,
+  "draw_order": 0,
+  "modes": [
+    {
+      "name": "default",
+      "slots": [
+        "torso"
+      ],
+      "image": "bra.png"
+    }
+  ]
+}

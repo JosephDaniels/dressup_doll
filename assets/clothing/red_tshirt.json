@@ -1,6 +1,7 @@
 {
   "name": "red t-shirt",
   "layer": "base",
+  "category": "tops",
   "colour": "red",
   "durability": 80,
   "draw_order": 0,

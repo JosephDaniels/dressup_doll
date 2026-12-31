@@ -1,6 +1,7 @@
 {
   "name": "khaki shorts",
   "layer": "base",
+  "category": "bottoms",
   "colour": "brown",
   "durability": 80,
   "draw_order": 1,

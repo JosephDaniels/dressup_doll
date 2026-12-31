@@ -1,6 +1,7 @@
 {
   "name": "white sock",
   "layer": "underwear",
+  "category": "legs",
   "colour": "white",
   "durability": 40,
   "draw_order": 0,

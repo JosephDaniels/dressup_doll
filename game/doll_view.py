@@ -23,13 +23,20 @@ class DollView:
         """Topmost worn item with a visible pixel under the mouse."""
         if not self.rect.collidepoint(screen_pos):
             return None
-        p = self.to_body(screen_pos)
+        x, y = self.to_body(screen_pos)
+        # look a few pixels around, so nets and thin straps can be grabbed
+        near = [(x + dx, y + dy) for dx in (0, -4, 4) for dy in (0, -4, 4)]
+        bounds = self.body.image.get_rect()
         for item in reversed(outfit.worn_items()):
-            if item.image.get_at(p).a > 40:
+            if any(bounds.collidepoint(p) and item.image.get_at(p).a > 40
+                   for p in near):
                 return item
         return None
 
     def draw(self, surface, outfit, skip=None):
+        for item in outfit.worn_items():
+            if item is not skip and item.back_image:
+                surface.blit(item.back_image, self.rect)
         surface.blit(self.body.image, self.rect)
         for item in outfit.worn_items():
             if item is not skip:

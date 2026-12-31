@@ -1,6 +1,7 @@
 {
   "name": "white tank top",
   "layer": "underwear",
+  "category": "tops",
   "colour": "white",
   "durability": 40,
   "draw_order": 0,
